@@ -8,6 +8,7 @@ from sitegen import build_site, slugify
 class SiteGeneratorTests(unittest.TestCase):
     def test_slugify(self):
         self.assertEqual(slugify("Hello World!"), "hello-world")
+        self.assertEqual(slugify("Привет мир"), "привет-мир")
 
     def test_build_site(self):
         with tempfile.TemporaryDirectory() as directory:
