@@ -23,7 +23,8 @@ img { max-width: 100%; height: auto; }
 
 
 def slugify(value: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    slug = re.sub(r"[^\w]+", "-", value.lower(), flags=re.UNICODE)
+    slug = re.sub(r"[_-]+", "-", slug).strip("-")
     if not slug:
         raise ValueError("Markdown filename must contain letters or numbers")
     return slug
